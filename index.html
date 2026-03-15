@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pax Garcia — Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 5rem;
+      position: relative;
+    }
+    .hero-inner { max-width: 1100px; margin: 0 auto; padding: 0 3rem; width: 100%; }
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0,229,255,0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(0,229,255,0); }
+    }
+    .hero h1 { margin-bottom: 0.5rem; }
+    .hero h1 .name-accent { color: var(--accent); display: block; }
+    .hero-sub {
+      font-family: var(--mono);
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+    .hero-sub span { color: var(--text-dim); }
+    .hero-desc { font-size: 1.05rem; color: var(--text-dim); max-width: 560px; margin-bottom: 2.5rem; line-height: 1.8; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .scroll-line {
+      position: absolute;
+      bottom: 3rem; left: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      writing-mode: vertical-lr;
+      transform: rotate(180deg);
+    }
+    .scroll-line::before {
+      content: '';
+      display: block;
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+    .stats {
+      padding: 4rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px;
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.08);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .stat { background: var(--bg); padding: 2rem; text-align: center; transition: background var(--transition); }
+    .stat:hover { background: var(--bg2); }
+    .stat-num { font-family: var(--mono); font-size: 2.2rem; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 0.5rem; }
+    .stat-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+
+    .skills-section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent); opacity: 0; transition: opacity var(--transition); }
+    .skill-card:hover { border-color: var(--accent-border); background: var(--surface2); transform: translateY(-3px); }
+    .skill-card:hover::before { opacity: 1; }
+    .skill-card h3 { font-size: 0.85rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .featured { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+    .featured-card {
+      background: var(--surface);
+      border: 1px solid rgba(0,229,255,0.12);
+      border-radius: 12px;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-top: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+    .featured-card:hover { border-color: rgba(0,229,255,0.3); }
+    .featured-card::after { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%); pointer-events: none; }
+    .featured-badge { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--bg); background: var(--accent); padding: 0.3rem 0.8rem; border-radius: 4px; display: inline-block; margin-bottom: 1rem; font-weight: 700; }
+    .featured-card h3 { font-size: 1.6rem; margin-bottom: 1rem; }
+    .featured-card p { color: var(--text-dim); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .featured-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.8rem; }
+    .featured-visual { background: var(--bg2); border: 1px solid rgba(0,229,255,0.08); border-radius: 8px; padding: 2rem; font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); line-height: 1.9; }
+    .featured-visual .kw { color: #c792ea; }
+    .featured-visual .fn { color: var(--accent); }
+    .featured-visual .num { color: #f78c6c; }
+    .featured-visual .cm { color: #475569; font-style: italic; }
+
+    @media (max-width: 768px) {
+      .featured-card { grid-template-columns: 1fr; }
+      .hero-inner { padding: 0 1.5rem; }
+      .stats, .skills-section, .featured { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">pax<span>.garcia</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag fade-in">
+        <span class="dot"></span>
+        Open to internships &amp; opportunities
+      </div>
+      <h1 class="fade-in">
+        Pax
+        <span class="name-accent">Garcia.</span>
+      </h1>
+      <p class="hero-sub fade-in">
+        Applied Math &amp; CS @ Salisbury University <span>·</span> GPA 4.0 <span>·</span> Quant Finance Focus
+      </p>
+      <p class="hero-desc fade-in">
+        I build systems that turn mathematical theory into real-world results — from algorithmic trading frameworks to automated tax analysis. I don't just study quantitative methods; I deploy them.
+      </p>
+      <div class="hero-cta fade-in">
+        <a href="work.html" class="btn btn-primary">View My Work →</a>
+        <a href="about.html" class="btn btn-outline">About Me</a>
+      </div>
+    </div>
+    <div class="scroll-line">Scroll</div>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">4.0</div>
+      <div class="stat-label">GPA</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2×</div>
+      <div class="stat-label">B.S. Degrees</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6,131</div>
+      <div class="stat-label">Uber Trips</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Tax Accuracy</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3.77</div>
+      <div class="stat-label">Prior GPA (CCC)</div>
+    </div>
+  </div>
+
+  <section class="skills-section">
+    <p class="label">Technical Stack</p>
+    <h2>What I Work With</h2>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <h3>Languages &amp; Tools</h3>
+        <div class="skill-tags">
+          <span class="tag">Java</span>
+          <span class="tag">Excel VBA</span>
+          <span class="tag">ProSeries</span>
+          <span class="tag">Python (learning)</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <h3>Quantitative Finance</h3>
+        <div class="skill-tags">
+          <span class="tag">Backtesting</span>
+          <span class="tag">Strategy Design</span>
+          <span class="tag">Risk Management</span>
+          <span class="tag">Live Trading</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <h3>Mathematics</h3>
+        <div class="skill-tags">
+          <span class="tag">Applied Math</span>
+          <span class="tag">Data Analysis</span>
+          <span class="tag">Algorithms</span>
+          <span class="tag">AI Fundamentals</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <h3>Professional</h3>
+        <div class="skill-tags">
+          <span class="tag">Tax Preparation</span>
+          <span class="tag">Client Relations</span>
+          <span class="tag">Regulatory Compliance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured">
+    <p class="label">Featured Project</p>
+    <h2>Highlighted Work</h2>
+    <div class="featured-card">
+      <div>
+        <span class="featured-badge">Self-Built System</span>
+        <h3>Quantitative Backtesting Framework</h3>
+        <p>A systematic trading strategy tester built in Excel with VBA — designed to validate trading hypotheses against historical market data before deploying real capital. Bridges mathematical modeling with live market execution.</p>
+        <div class="featured-tags">
+          <span class="tag">Excel VBA</span>
+          <span class="tag">Quantitative Analysis</span>
+          <span class="tag">Strategy Testing</span>
+          <span class="tag">Live Trading</span>
+        </div>
+        <a href="work.html" class="btn btn-outline">See All Work →</a>
+      </div>
+      <div class="featured-visual">
+        <span class="cm">' VBA: Core backtesting loop</span><br>
+        <span class="kw">Sub</span> <span class="fn">RunBacktest</span>()<br>
+        &nbsp;&nbsp;Dim signals() <span class="kw">As</span> Double<br>
+        &nbsp;&nbsp;Dim equity <span class="kw">As</span> Double<br>
+        &nbsp;&nbsp;equity = <span class="num">10000</span><br><br>
+        &nbsp;&nbsp;<span class="kw">For</span> i = <span class="num">1</span> <span class="kw">To</span> nRows<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">If</span> <span class="fn">Signal</span>(i) = <span class="num">1</span> <span class="kw">Then</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;equity = equity * <span class="fn">Return</span>(i)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">End If</span><br>
+        &nbsp;&nbsp;<span class="kw">Next</span> i<br>
+        &nbsp;&nbsp;<span class="fn">LogResults</span> equity<br>
+        <span class="kw">End Sub</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Pax Garcia &nbsp;·&nbsp; Built with generative AI tools &nbsp;·&nbsp; COSC 290</p>
+</footer>
+
+</body>
+</html>

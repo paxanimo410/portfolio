@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phase 2 — Design Documentation | Pax Garcia Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { font-family: var(--sans); }
+
+    .doc-header {
+      padding: 8rem 3rem 3rem;
+      max-width: 960px;
+      margin: 0 auto;
+      border-bottom: 1px solid rgba(0,229,255,0.1);
+    }
+
+    .doc-header .meta {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .doc-header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .doc-header p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+    }
+
+    .doc-section {
+      padding: 3.5rem 3rem;
+      max-width: 960px;
+      margin: 0 auto;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .doc-section h2 {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .doc-section h2::before {
+      content: '';
+      display: inline-block;
+      width: 20px; height: 1px;
+      background: var(--accent);
+    }
+
+    .doc-section h3 {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .doc-section p {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    /* ── PALETTE ── */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .swatch {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .swatch-color {
+      height: 80px;
+    }
+
+    .swatch-info {
+      background: var(--surface);
+      padding: 0.75rem;
+    }
+
+    .swatch-name {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+      font-weight: 500;
+    }
+
+    .swatch-hex {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .swatch-role {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .type-sample {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 8px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 1rem;
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .type-preview {
+      overflow: hidden;
+    }
+
+    .type-meta {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      text-align: right;
+    }
+
+    /* ── LAYOUT ── */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .layout-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .layout-preview {
+      height: 160px;
+      background: var(--bg2);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    /* Wireframe elements */
+    .wf-nav {
+      height: 10px;
+      background: rgba(0,229,255,0.3);
+      border-radius: 2px;
+      width: 100%;
+    }
+
+    .wf-hero {
+      flex: 1;
+      background: rgba(0,229,255,0.06);
+      border-radius: 3px;
+      border: 1px solid rgba(0,229,255,0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px;
+      gap: 4px;
+    }
+
+    .wf-line { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.15); }
+    .wf-line.accent { background: rgba(0,229,255,0.5); width: 40%; }
+    .wf-line.lg { width: 80%; }
+    .wf-line.md { width: 60%; }
+    .wf-line.sm { width: 40%; }
+
+    .wf-grid {
+      display: grid;
+      gap: 4px;
+    }
+
+    .wf-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .wf-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .wf-block {
+      background: rgba(255,255,255,0.05);
+      border-radius: 2px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .wf-block.h1 { height: 20px; }
+    .wf-block.h2 { height: 40px; }
+    .wf-block.h3 { height: 60px; }
+    .wf-block.featured { height: 50px; background: rgba(0,229,255,0.06); border-color: rgba(0,229,255,0.2); }
+    .wf-block.timeline { height: 28px; display: flex; align-items: center; padding: 0 6px; gap: 4px; }
+    .wf-block.tl-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(0,229,255,0.5); flex-shrink: 0; }
+
+    .layout-info {
+      padding: 1rem;
+    }
+
+    .layout-page {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+    }
+
+    .layout-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── DESIGN DECISIONS ── */
+    .decision-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .decision {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .decision h4 {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .decision p {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin: 0;
+    }
+
+    /* ── AI LOG ── */
+    .ai-log {
+      background: var(--bg2);
+      border: 1px solid rgba(0,229,255,0.1);
+      border-radius: 8px;
+      padding: 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+    }
+
+    .ai-log .prompt { color: var(--accent); }
+    .ai-log .response { color: var(--text-dim); }
+    .ai-log .label { color: var(--text-muted); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    @media (max-width: 768px) {
+      .doc-header, .doc-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .layout-grid { grid-template-columns: 1fr; }
+      .type-sample { grid-template-columns: 1fr; }
+      .type-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">pax<span>.garcia</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<div class="doc-header">
+  <div class="meta">COSC 290 — Project 1 &nbsp;·&nbsp; Phase 2 Deliverable &nbsp;·&nbsp; Pax Garcia</div>
+  <h1>Design Documentation</h1>
+  <p>Visual brand, color palette, typography system, and layout decisions for the portfolio website. Generated with Claude as part of the AI-assisted design workflow.</p>
+</div>
+
+<!-- COLOR PALETTE -->
+<div class="doc-section">
+  <h2>Color Palette</h2>
+  <p>A dark tech aesthetic built around a near-black base with a single electric cyan accent. The palette was chosen to convey systems-level professionalism — the same visual language used in terminal emulators, security tooling, and high-performance computing dashboards.</p>
+
+  <div class="palette-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#07070f;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Background</div>
+        <div class="swatch-hex">#07070F</div>
+        <div class="swatch-role">Page background</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#13131f; border: 1px solid rgba(255,255,255,0.06);"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Surface</div>
+        <div class="swatch-hex">#13131F</div>
+        <div class="swatch-role">Cards &amp; panels</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1a1a2e;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Surface 2</div>
+        <div class="swatch-hex">#1A1A2E</div>
+        <div class="swatch-role">Hover states</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#00e5ff;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Accent</div>
+        <div class="swatch-hex">#00E5FF</div>
+        <div class="swatch-role">Primary accent / CTA</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#7c3aed;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Accent 2</div>
+        <div class="swatch-hex">#7C3AED</div>
+        <div class="swatch-role">Secondary / code keywords</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#e2e8f0;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Text</div>
+        <div class="swatch-hex">#E2E8F0</div>
+        <div class="swatch-role">Body text</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#94a3b8;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Text Dim</div>
+        <div class="swatch-hex">#94A3B8</div>
+        <div class="swatch-role">Secondary content</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#64748b;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Text Muted</div>
+        <div class="swatch-hex">#64748B</div>
+        <div class="swatch-role">Labels, dates, meta</div>
+      </div>
+    </div>
+  </div>
+
+  <p><strong style="color:var(--text)">Rationale:</strong> A single high-saturation accent on a near-black background creates immediate hierarchy without visual noise. The cyan (#00E5FF) references the aesthetic of network monitoring tools and security terminals — directly relevant to the Network Engineer and Cybersecurity work on the resume.</p>
+</div>
+
+<!-- TYPOGRAPHY -->
+<div class="doc-section">
+  <h2>Typography System</h2>
+  <p>Two typefaces, each with a distinct role. Monospace for identity and headings, sans-serif for readability in body content.</p>
+
+  <div class="type-sample">
+    <div class="type-preview">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:2rem; font-weight:500; color:var(--text); line-height:1.2;">JetBrains Mono</div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:var(--text-muted); margin-top:0.5rem;">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    </div>
+    <div class="type-meta">
+      Role: Headings, nav, labels, code<br>
+      Weights: 300, 400, 500, 700<br>
+      Usage: h1–h3, .mono, .label<br>
+      Source: Google Fonts
+    </div>
+  </div>
+
+  <div class="type-sample">
+    <div class="type-preview">
+      <div style="font-family:'Outfit',sans-serif; font-size:2rem; font-weight:400; color:var(--text); line-height:1.2;">Outfit</div>
+      <div style="font-family:'Outfit',sans-serif; font-size:0.85rem; color:var(--text-muted); margin-top:0.5rem;">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    </div>
+    <div class="type-meta">
+      Role: Body, descriptions, bullets<br>
+      Weights: 300, 400, 500, 600<br>
+      Usage: p, li, .text-dim<br>
+      Source: Google Fonts
+    </div>
+  </div>
+</div>
+
+<!-- PAGE LAYOUTS -->
+<div class="doc-section">
+  <h2>Page Layout Wireframes</h2>
+  <p>Three-page structure, each with a distinct layout pattern suited to its content type.</p>
+
+  <div class="layout-grid">
+
+    <!-- Home -->
+    <div class="layout-card">
+      <div class="layout-preview">
+        <div class="wf-nav"></div>
+        <div class="wf-hero" style="margin-top:4px;">
+          <div class="wf-line accent"></div>
+          <div class="wf-line lg"></div>
+          <div class="wf-line md"></div>
+          <div class="wf-line sm"></div>
+        </div>
+        <div class="wf-grid cols-3" style="margin-top:4px;">
+          <div class="wf-block h1"></div>
+          <div class="wf-block h1"></div>
+          <div class="wf-block h1"></div>
+        </div>
+        <div class="wf-grid cols-2" style="margin-top:4px;">
+          <div class="wf-block h2"></div>
+          <div class="wf-block h2"></div>
+        </div>
+        <div class="wf-block featured" style="margin-top:4px;"></div>
+      </div>
+      <div class="layout-info">
+        <div class="layout-page">index.html — Home</div>
+        <div class="layout-desc">Full-viewport hero → stats bar → skills grid → featured project. Single-column with asymmetric hero text.</div>
+      </div>
+    </div>
+
+    <!-- Work -->
+    <div class="layout-card">
+      <div class="layout-preview">
+        <div class="wf-nav"></div>
+        <div class="wf-hero" style="height:24px; margin-top:4px; justify-content:flex-end; padding:4px 6px;">
+          <div class="wf-line md"></div>
+        </div>
+        <div class="wf-block featured" style="margin-top:4px;"></div>
+        <div class="wf-grid cols-2" style="margin-top:4px;">
+          <div class="wf-block h2"></div>
+          <div class="wf-block h2"></div>
+        </div>
+        <div style="margin-top:4px; display:flex; flex-direction:column; gap:3px;">
+          <div class="wf-block timeline"><div class="wf-block tl-dot"></div><div class="wf-line md" style="flex:1"></div></div>
+          <div class="wf-block timeline"><div class="wf-block tl-dot"></div><div class="wf-line md" style="flex:1"></div></div>
+        </div>
+      </div>
+      <div class="layout-info">
+        <div class="layout-page">work.html — Projects</div>
+        <div class="layout-desc">Wide featured project card → 2-col project grid → vertical timeline for experience.</div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div class="layout-card">
+      <div class="layout-preview">
+        <div class="wf-nav"></div>
+        <div class="wf-hero" style="height:18px; margin-top:4px;"></div>
+        <div class="wf-grid cols-2" style="margin-top:4px; align-items:start;">
+          <div style="display:flex; flex-direction:column; gap:3px;">
+            <div class="wf-line lg"></div>
+            <div class="wf-line md"></div>
+            <div class="wf-line lg"></div>
+            <div class="wf-line sm"></div>
+          </div>
+          <div class="wf-block h3" style="border-color:rgba(0,229,255,0.2);"></div>
+        </div>
+        <div class="wf-block h1" style="margin-top:4px;"></div>
+        <div class="wf-grid cols-3" style="margin-top:4px;">
+          <div class="wf-block h2"></div>
+          <div class="wf-block h2"></div>
+          <div class="wf-block h2"></div>
+        </div>
+      </div>
+      <div class="layout-info">
+        <div class="layout-page">about.html — About</div>
+        <div class="layout-desc">Bio prose + sticky profile card → education block → activity cards → contact CTA.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DESIGN DECISIONS -->
+<div class="doc-section">
+  <h2>Key Design Decisions</h2>
+
+  <div class="decision-list">
+    <div class="decision">
+      <h4>Dark / tech aesthetic</h4>
+      <p>Chosen to match the professional domains on the resume (cybersecurity, network engineering, systems programming). A dark terminal aesthetic signals fluency in low-level technical work and differentiates from typical academic portfolios.</p>
+    </div>
+    <div class="decision">
+      <h4>Monospace headings (JetBrains Mono)</h4>
+      <p>Using a code font for display text reinforces the technical identity without requiring any icons or illustrations. It's the same font used in professional IDEs, which creates immediate recognition for a developer audience.</p>
+    </div>
+    <div class="decision">
+      <h4>Single accent color strategy</h4>
+      <p>One dominant accent (#00E5FF) is used consistently for all interactive elements, highlights, and labels. This creates strong visual hierarchy without visual noise — a principle borrowed from high-contrast UI design in monitoring dashboards.</p>
+    </div>
+    <div class="decision">
+      <h4>Subtle grid texture overlay</h4>
+      <p>A 48×48px CSS grid pattern at 3% opacity adds depth to the background without distraction. Common in security and data tooling UIs — reinforces the aesthetic theme authentically.</p>
+    </div>
+    <div class="decision">
+      <h4>Syntax-highlighted code panels</h4>
+      <p>Project cards include illustrative pseudocode panels to show technical depth at a glance. Recruiters in technical roles respond to evidence of coding style and architecture thinking, not just project titles.</p>
+    </div>
+  </div>
+</div>
+
+<!-- AI INTERACTION LOG -->
+<div class="doc-section">
+  <h2>AI Interaction Log — Design Phase</h2>
+  <p>The following prompts were used with Claude (claude-sonnet-4-6) to generate and refine the visual design system for this portfolio.</p>
+
+  <div class="ai-log">
+    <div class="label">Prompt 1 — Aesthetic Direction</div><br>
+    <span class="prompt">User:</span> <span class="response">I am building a professional portfolio website for a CS student specializing in AI, systems programming, and cybersecurity. The aesthetic I want to achieve is dark/tech. Recommend a cohesive color palette with 5+ hex codes including: primary color, secondary/accent color, background color, text color, and highlight color. Explain why this palette works for a professional web presence.</span><br><br>
+    <span class="prompt">Claude:</span> <span class="response">Recommended palette: Background #07070F (near-black), Surface #13131F (card layer), Accent #00E5FF (electric cyan — references terminal and security tool aesthetics), Secondary #7C3AED (purple — code keyword color in modern IDEs), Text #E2E8F0 / #94A3B8 / #64748B (three-tier text hierarchy). The cyan accent on near-black creates maximum contrast with minimum color noise — the same visual grammar used in network monitoring software and security dashboards, directly relevant to the student's experience.</span><br><br>
+    <div class="label">Prompt 2 — Typography</div><br>
+    <span class="prompt">User:</span> <span class="response">Choose a distinctive font pairing for a dark-themed developer portfolio. Avoid Inter, Roboto, and common choices. I want monospace headings with a clean sans-serif body.</span><br><br>
+    <span class="prompt">Claude:</span> <span class="response">JetBrains Mono (headings, labels, nav) paired with Outfit (body, descriptions). JetBrains Mono is the industry-standard IDE font — using it for display text signals technical fluency to developer audiences. Outfit is a modern geometric sans with better rendering at small sizes than alternatives like DM Sans or Plus Jakarta Sans.</span><br><br>
+    <div class="label">Prompt 3 — Resume Refinement (Strategy A)</div><br>
+    <span class="prompt">User:</span> <span class="response">Act as an experienced technical recruiter specializing in entry-level and junior positions. Rewrite each entry into concise, results-oriented bullet points using the STAR method. Focus on quantifiable achievements and technical skills valuable to employers in the tech industry. [provided raw experience data]</span><br><br>
+    <span class="prompt">Claude:</span> <span class="response">[Produced refined bullet points for all three experience entries and a 198-word About Me section with a bold, technical voice suited to a dark-themed developer portfolio.]</span>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Pax Garcia &nbsp;·&nbsp; COSC 290 — Project 1 Phase 2 Documentation &nbsp;·&nbsp; Built with Claude (Anthropic)</p>
+</footer>
+
+</body>
+</html>

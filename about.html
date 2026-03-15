@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Pax Garcia</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page-hero { padding: 10rem 3rem 4rem; max-width: 1100px; margin: 0 auto; }
+    .page-hero h1 { margin-bottom: 0.75rem; }
+
+    .bio-section { padding: 2rem 3rem 5rem; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 360px; gap: 5rem; align-items: start; }
+    .bio-text h2 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+    .bio-text p { color: var(--text-dim); font-size: 1rem; line-height: 1.85; margin-bottom: 1.2rem; }
+    .bio-text p strong { color: var(--accent); font-weight: 500; }
+    .bio-cta { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .profile-card { background: var(--surface); border: 1px solid rgba(0,229,255,0.1); border-radius: 12px; padding: 2rem; position: sticky; top: 6rem; }
+    .profile-initials { width: 72px; height: 72px; border-radius: 50%; background: var(--accent-dim); border: 2px solid var(--accent-border); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 1.4rem; font-weight: 700; color: var(--accent); margin-bottom: 1.2rem; }
+    .profile-name { font-family: var(--mono); font-size: 1rem; font-weight: 500; color: var(--text); margin-bottom: 0.3rem; }
+    .profile-title { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .profile-details { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .profile-row { display: flex; gap: 0.75rem; align-items: flex-start; font-size: 0.85rem; }
+    .profile-row .pkey { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); min-width: 60px; padding-top: 0.1rem; letter-spacing: 0.05em; }
+    .profile-row .pval { color: var(--text-dim); }
+    .profile-row .pval a { color: var(--accent); text-decoration: none; }
+    .divider { height: 1px; background: rgba(255,255,255,0.05); margin: 1.5rem 0; }
+
+    .education { padding: 0 3rem 5rem; max-width: 1100px; margin: 0 auto; }
+    .edu-card { background: var(--surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 2rem 2.5rem; margin-top: 1.5rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start; }
+    .edu-degree { font-family: var(--mono); font-size: 1rem; color: var(--text); margin-bottom: 0.4rem; }
+    .edu-school { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+    .edu-honors { font-size: 0.85rem; color: var(--text-dim); }
+    .edu-gpa { text-align: right; }
+    .gpa-num { font-family: var(--mono); font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+    .gpa-label { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+    .coursework { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.05); grid-column: 1 / -1; }
+    .coursework-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+    .coursework-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .contact { padding: 2rem 3rem 6rem; max-width: 1100px; margin: 0 auto; }
+    .contact-inner { background: var(--surface); border: 1px solid rgba(0,229,255,0.12); border-radius: 12px; padding: 3rem; text-align: center; position: relative; overflow: hidden; }
+    .contact-inner::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 400px; height: 400px; background: radial-gradient(circle, rgba(0,229,255,0.04) 0%, transparent 70%); pointer-events: none; }
+    .contact-inner h2 { font-size: 1.8rem; margin-bottom: 0.75rem; }
+    .contact-inner p { color: var(--text-dim); max-width: 420px; margin: 0 auto 2rem; }
+    .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 900px) { .bio-section { grid-template-columns: 1fr; gap: 3rem; } .profile-card { position: static; } }
+    @media (max-width: 768px) {
+      .page-hero, .bio-section, .education, .contact { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .edu-card { grid-template-columns: 1fr; }
+      .edu-gpa { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">pax<span>.garcia</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="page-hero">
+    <p class="label">About Me</p>
+    <h1 class="fade-in">The Person<br>Behind the Work</h1>
+  </div>
+
+  <div class="bio-section">
+    <div class="bio-text fade-in">
+      <p>I'm Pax Garcia, a double major in Applied Mathematics and Computer Science at Salisbury University, with a <strong>4.0 GPA</strong> and a focus on quantitative finance. I came to this intersection intentionally — math gives me the theoretical foundation, CS gives me the tools to build with it, and markets give me a real-world environment to test both.</p>
+
+      <p>I'm a <strong>self-taught algorithmic trader</strong>. Without relying on off-the-shelf platforms, I built a backtesting framework from scratch in Excel with VBA to design, test, and refine systematic trading strategies against historical data before putting real money on the line. That discipline — rigorously validating a hypothesis before acting on it — carries into everything I do.</p>
+
+      <p>I also run an <strong>independent tax preparation practice</strong> as a registered sole proprietor. Working with real clients, real filings, and real regulatory requirements has given me a different kind of precision — one where errors aren't just wrong answers, they're legal liabilities.</p>
+
+      <p>I'm looking for opportunities where mathematical rigor and computational thinking intersect — quantitative finance, data-driven systems, or applied AI. If you're building something that requires both, I want to talk.</p>
+
+      <div class="bio-cta">
+        <a href="work.html" class="btn btn-primary">See My Work →</a>
+        <a href="mailto:dgarcia6@gulls.salisbury.edu" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="profile-card fade-in">
+      <div class="profile-initials">PG</div>
+      <div class="profile-name">Pax Garcia</div>
+      <div class="profile-title">Applied Math &amp; CS @ Salisbury University</div>
+
+      <div class="profile-details">
+        <div class="profile-row">
+          <span class="pkey">School</span>
+          <span class="pval">Salisbury University</span>
+        </div>
+        <div class="profile-row">
+          <span class="pkey">Majors</span>
+          <span class="pval">B.S. Applied Math &amp; B.S. CS</span>
+        </div>
+        <div class="profile-row">
+          <span class="pkey">GPA</span>
+          <span class="pval">4.0 / 4.0</span>
+        </div>
+        <div class="profile-row">
+          <span class="pkey">Location</span>
+          <span class="pval">Princess Anne, MD</span>
+        </div>
+        <div class="profile-row">
+          <span class="pkey">Email</span>
+          <span class="pval"><a href="mailto:dgarcia6@gulls.salisbury.edu">dgarcia6@gulls.salisbury.edu</a></span>
+        </div>
+        <div class="profile-row">
+          <span class="pkey">GitHub</span>
+          <span class="pval"><a href="https://github.com/paxanimo410" target="_blank">github.com/paxanimo410</a></span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div style="font-size:0.85rem; color:var(--text-dim);">📞 &nbsp;717-916-1603</div>
+    </div>
+  </div>
+
+  <section class="education">
+    <p class="label">Education</p>
+    <h2>Academic Background</h2>
+
+    <div class="edu-card fade-in">
+      <div>
+        <div class="edu-degree">B.S. Applied Mathematics</div>
+        <div class="edu-degree">B.S. Computer Science: Foundations, Algorithms &amp; AI</div>
+        <div class="edu-school">Salisbury University, Princess Anne, MD</div>
+        <div class="edu-honors">Expected May 2028</div>
+      </div>
+      <div class="edu-gpa">
+        <div class="gpa-num">4.0</div>
+        <div class="gpa-label">GPA</div>
+      </div>
+      <div class="coursework">
+        <div class="coursework-label">Relevant Coursework</div>
+        <div class="coursework-tags">
+          <span class="tag">Algorithms &amp; AI</span>
+          <span class="tag">Applied Mathematics</span>
+          <span class="tag">Generative AI (COSC 290)</span>
+          <span class="tag">Quantitative Finance</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-card fade-in">
+      <div>
+        <div class="edu-degree">Associate Degree</div>
+        <div class="edu-school">Chesapeake Community College</div>
+        <div class="edu-honors">Presidential Honors Scholar &nbsp;·&nbsp; 2019</div>
+      </div>
+      <div class="edu-gpa">
+        <div class="gpa-num">3.77</div>
+        <div class="gpa-label">GPA</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="contact-inner fade-in">
+      <p class="label" style="justify-content:center;">Contact</p>
+      <h2>Let's Connect</h2>
+      <p>I'm actively looking for internships and opportunities in quantitative finance, data science, and applied AI. Open to conversations.</p>
+      <div class="contact-links">
+        <a href="mailto:dgarcia6@gulls.salisbury.edu" class="btn btn-primary">Email Me →</a>
+        <a href="https://github.com/paxanimo410" target="_blank" class="btn btn-outline">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Pax Garcia &nbsp;·&nbsp; Built with generative AI tools &nbsp;·&nbsp; COSC 290</p>
+</footer>
+
+</body>
+</html>

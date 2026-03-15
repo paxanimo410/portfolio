@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work — Pax Garcia</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page-hero { padding: 10rem 3rem 4rem; max-width: 1100px; margin: 0 auto; }
+    .page-hero h1 { margin-bottom: 0.75rem; }
+    .page-hero p { font-size: 1.05rem; color: var(--text-dim); max-width: 500px; }
+
+    .projects { padding: 0 3rem 6rem; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at top right, rgba(0,229,255,0.05), transparent 60%); opacity: 0; transition: opacity var(--transition); }
+    .project-card:hover { border-color: var(--accent-border); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.5); }
+    .project-card:hover::before { opacity: 1; }
+    .project-card.featured-proj { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 320px; gap: 2.5rem; align-items: start; border-color: rgba(0,229,255,0.15); }
+    .project-card.featured-proj:hover { border-color: rgba(0,229,255,0.4); }
+
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.2rem; }
+    .card-icon { font-family: var(--mono); font-size: 1.5rem; line-height: 1; }
+    .project-card h3 { font-size: 1.3rem; color: var(--text); margin-bottom: 0.75rem; }
+    .project-card p { font-size: 0.93rem; color: var(--text-dim); line-height: 1.75; flex: 1; margin-bottom: 1.5rem; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+    .card-link { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; margin-top: auto; transition: gap var(--transition); }
+    .project-card:hover .card-link { gap: 0.7rem; }
+
+    .code-preview { background: var(--bg2); border: 1px solid rgba(0,229,255,0.08); border-radius: 8px; padding: 1.5rem; font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted); line-height: 1.9; height: 100%; }
+    .code-preview .kw { color: #c792ea; }
+    .code-preview .fn { color: var(--accent); }
+    .code-preview .num { color: #f78c6c; }
+    .code-preview .cm { color: #546e7a; font-style: italic; }
+
+    .experience { padding: 2rem 3rem 6rem; max-width: 1100px; margin: 0 auto; }
+    .exp-header { margin-bottom: 2.5rem; }
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; padding: 2rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .timeline-item:last-child { border-bottom: none; }
+    .tl-date { font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; padding-top: 0.2rem; }
+    .tl-status { display: inline-block; margin-top: 0.5rem; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: var(--accent-dim); border: 1px solid var(--accent-border); padding: 0.15rem 0.5rem; border-radius: 4px; }
+    .tl-role { font-family: var(--mono); font-size: 1rem; color: var(--text); margin-bottom: 0.3rem; }
+    .tl-org { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .tl-bullets li { font-size: 0.9rem; color: var(--text-dim); padding-left: 1.2rem; position: relative; }
+    .tl-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 0.7rem; top: 0.2rem; }
+
+    @media (max-width: 768px) {
+      .project-card.featured-proj { grid-template-columns: 1fr; }
+      .projects, .page-hero, .experience { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">pax<span>.garcia</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="work.html" class="active">Work</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="page-hero">
+    <p class="label">Portfolio</p>
+    <h1 class="fade-in">Projects &amp;<br>Experience</h1>
+    <p class="fade-in">Mathematical systems, trading frameworks, and professional services — built and operated independently.</p>
+  </div>
+
+  <div class="projects">
+
+    <!-- Backtesting Framework — Featured -->
+    <div class="project-card featured-proj fade-in">
+      <div>
+        <div class="card-header">
+          <span class="card-icon">📈</span>
+        </div>
+        <h3>Quantitative Backtesting Framework</h3>
+        <p>A self-built systematic trading strategy tester in Excel with VBA. Designed to validate trading hypotheses against historical market data before deploying real capital. The system models entry/exit signals, tracks equity curves, and logs performance metrics — all built from scratch without external libraries or platforms.</p>
+        <div class="card-tags">
+          <span class="tag">Excel VBA</span>
+          <span class="tag">Quantitative Analysis</span>
+          <span class="tag">Strategy Testing</span>
+          <span class="tag">Live Market Deployment</span>
+        </div>
+        <a href="https://github.com/paxanimo410" target="_blank" class="card-link">View on GitHub →</a>
+      </div>
+      <div class="code-preview">
+        <span class="cm">' Signal generation &amp; equity tracking</span><br>
+        <span class="kw">Sub</span> <span class="fn">RunBacktest</span>()<br>
+        &nbsp;&nbsp;Dim equity <span class="kw">As</span> Double<br>
+        &nbsp;&nbsp;Dim wins, losses <span class="kw">As</span> Integer<br>
+        &nbsp;&nbsp;equity = <span class="num">10000</span><br><br>
+        &nbsp;&nbsp;<span class="kw">For</span> i = <span class="num">2</span> <span class="kw">To</span> lastRow<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">If</span> <span class="fn">BuySignal</span>(i) <span class="kw">Then</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ret = <span class="fn">CalcReturn</span>(i)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;equity = equity * (<span class="num">1</span> + ret)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">If</span> ret > <span class="num">0</span> <span class="kw">Then</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wins = wins + <span class="num">1</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">End If</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">End If</span><br>
+        &nbsp;&nbsp;<span class="kw">Next</span> i<br>
+        &nbsp;&nbsp;<span class="fn">LogResults</span> equity, wins
+      </div>
+    </div>
+
+    <!-- Tax Practice -->
+    <div class="project-card fade-in">
+      <div class="card-header">
+        <span class="card-icon">🧾</span>
+      </div>
+      <h3>Independent Tax Practice</h3>
+      <p>A registered sole proprietor tax preparation business. Prepare and file federal, state, and local returns for individuals and businesses using ProSeries Tax Software. Manages client confidentiality, deduction identification, and full regulatory compliance independently.</p>
+      <div class="card-tags">
+        <span class="tag">ProSeries Tax Software</span>
+        <span class="tag">Federal &amp; State Filing</span>
+        <span class="tag">Client Management</span>
+        <span class="tag">Regulatory Compliance</span>
+      </div>
+      <span class="card-link">Learn More →</span>
+    </div>
+
+    <!-- COSC 290 Portfolio -->
+    <div class="project-card fade-in">
+      <div class="card-header">
+        <span class="card-icon">💻</span>
+      </div>
+      <h3>AI-Assisted Portfolio Website</h3>
+      <p>This portfolio — built as part of COSC 290: Generative AI for Everyone at Salisbury University. Demonstrates practical prompt engineering, AI-assisted web development, and full deployment workflow using GitHub and Vercel.</p>
+      <div class="card-tags">
+        <span class="tag">HTML &amp; CSS</span>
+        <span class="tag">Prompt Engineering</span>
+        <span class="tag">Claude AI</span>
+        <span class="tag">GitHub + Vercel</span>
+      </div>
+        <a href="https://github.com/paxanimo410/portfolio" target="_blank" class="card-link">View Source →</a>
+    </div>
+
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section class="experience">
+    <div class="exp-header">
+      <p class="label">Experience</p>
+      <h2>Where I've Worked</h2>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item fade-in">
+        <div class="tl-date">
+          2025 — Present
+          <br><span class="tl-status">Active</span>
+        </div>
+        <div>
+          <div class="tl-role">Registered Tax Preparer</div>
+          <div class="tl-org">Sole Proprietor</div>
+          <ul class="tl-bullets">
+            <li>Prepare and file federal, state, and local tax returns for individuals and businesses with 100% accuracy using ProSeries Tax Software.</li>
+            <li>Maintain strict confidentiality of client financial data in full compliance with federal and state regulations across multiple concurrent engagements.</li>
+            <li>Identify applicable deductions, credits, and liabilities to maximize client benefit within legal compliance.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="tl-date">
+          2024 — Present
+          <br><span class="tl-status">Active</span>
+        </div>
+        <div>
+          <div class="tl-role">Independent Quantitative Trader</div>
+          <div class="tl-org">Self-Directed</div>
+          <ul class="tl-bullets">
+            <li>Designed and built a backtesting system in Excel with VBA to rigorously test systematic trading strategies against historical market data before deploying real capital.</li>
+            <li>Execute live trades using backtested strategies, applying quantitative risk management principles and iterating on models based on real-world performance feedback.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="tl-date">
+          2021 — 2025
+        </div>
+        <div>
+          <div class="tl-role">Independent Driver</div>
+          <div class="tl-org">Uber</div>
+          <ul class="tl-bullets">
+            <li>Completed 6,131 trips across Maryland, Washington D.C., Delaware, and Virginia — demonstrating sustained reliability and high-volume client service over four years.</li>
+            <li>Maintained consistent professionalism and clear communication across thousands of client interactions, achieving strong platform ratings throughout the engagement.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Pax Garcia &nbsp;·&nbsp; Built with generative AI tools &nbsp;·&nbsp; COSC 290</p>
+</footer>
+
+</body>
+</html>
